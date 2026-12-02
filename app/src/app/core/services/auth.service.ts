@@ -5,7 +5,7 @@ import { Preferences } from '@capacitor/preferences';
 import { Observable, from, switchMap, map } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { LoginRespuesta, Usuario } from '../models';
+import { LoginRespuesta, NuevoInspector, Usuario } from '../models';
 
 const TOKEN_KEY = 'inspecta_token';
 const USUARIO_KEY = 'inspecta_usuario';
@@ -55,6 +55,17 @@ export class AuthService {
   login(email: string, password: string): Observable<Usuario> {
     return this.http
       .post<LoginRespuesta>(`${environment.apiUrl}/auth/login`, { email, password })
+      .pipe(
+        switchMap((resp) =>
+          from(this.guardarSesion(resp.token, resp.usuario)).pipe(map(() => resp.usuario))
+        )
+      );
+  }
+
+  /** Crea un inspector nuevo y deja su sesión iniciada. */
+  registro(datos: NuevoInspector): Observable<Usuario> {
+    return this.http
+      .post<LoginRespuesta>(`${environment.apiUrl}/auth/registro`, datos)
       .pipe(
         switchMap((resp) =>
           from(this.guardarSesion(resp.token, resp.usuario)).pipe(map(() => resp.usuario))

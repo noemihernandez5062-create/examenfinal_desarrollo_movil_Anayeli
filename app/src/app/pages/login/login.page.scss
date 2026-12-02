@@ -35,6 +35,22 @@ ion-card {
   border-radius: 16px;
 }
 
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--ion-color-light-shade);
+  }
+}
+
 .ayuda p {
   text-align: center;
   color: rgba(255, 255, 255, 0.8);

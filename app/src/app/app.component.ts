@@ -4,7 +4,7 @@ import { addIcons } from 'ionicons';
 import {
   add, alertCircle, businessOutline, calendarOutline, camera, checkmarkCircle, checkmarkDoneOutline,
   clipboardOutline, closeCircle, documentTextOutline, imageOutline, layersOutline, logInOutline,
-  logOutOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
+  logOutOutline, personAddOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
   timeOutline, trash, trashOutline, warningOutline,
 } from 'ionicons/icons';
 
@@ -20,7 +20,7 @@ export class AppComponent {
     addIcons({
       add, alertCircle, businessOutline, calendarOutline, camera, checkmarkCircle, checkmarkDoneOutline,
       clipboardOutline, closeCircle, documentTextOutline, imageOutline, layersOutline, logInOutline,
-      logOutOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
+      logOutOutline, personAddOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
       timeOutline, trash, trashOutline, warningOutline,
     });
   }

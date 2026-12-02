@@ -59,6 +59,7 @@ Todos, salvo el login, exigen `Authorization: Bearer <token>`.
 | Método | Ruta | Descripción | Códigos |
 |---|---|---|---|
 | POST | `/auth/login` | Valida credenciales y devuelve `{ token, usuario }` | 200, 401, 422 |
+| POST | `/auth/registro` | Crea un inspector nuevo (botón "Crear inspector nuevo" del login) y devuelve `{ token, usuario }` | 201, 409, 422 |
 | GET | `/perfil` | Perfil del usuario autenticado | 200, 401 |
 | PUT | `/perfil` | Actualiza nombre completo, teléfono, cargo y zona asignada | 200, 401, 422 |
 | GET | `/tipos-inspeccion` | Catálogo de tipos de inspección (5 registros) | 200, 401 |

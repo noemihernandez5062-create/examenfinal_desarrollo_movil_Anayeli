@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import {
   IonButton, IonCard, IonCardContent, IonContent, IonIcon, IonInput, IonInputPasswordToggle, IonText,
@@ -14,7 +14,7 @@ import { mensajeDeError } from '../../core/models';
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
-  imports: [FormsModule, IonContent, IonCard, IonCardContent, IonInput, IonInputPasswordToggle, IonButton, IonIcon, IonText],
+  imports: [FormsModule, RouterLink, IonContent, IonCard, IonCardContent, IonInput, IonInputPasswordToggle, IonButton, IonIcon, IonText],
 })
 export class LoginPage {
   private auth = inject(AuthService);

@@ -14,6 +14,11 @@ export interface Usuario {
 
 export type PerfilEditable = Pick<Usuario, 'nombreCompleto' | 'telefono' | 'cargo' | 'zonaAsignada'>;
 
+export interface NuevoInspector extends PerfilEditable {
+  email: string;
+  password: string;
+}
+
 export interface LoginRespuesta {
   token: string;
   usuario: Usuario;
