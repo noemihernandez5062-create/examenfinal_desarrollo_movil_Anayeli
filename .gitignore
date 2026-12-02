@@ -3,3 +3,4 @@ backend/.env
 backend/data/
 backend/uploads/
 *.apk
+entrega/

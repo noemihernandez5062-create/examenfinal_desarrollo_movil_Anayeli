@@ -85,14 +85,33 @@ fotografias (id, inspeccion_id → inspecciones ON DELETE CASCADE, archivo, orde
 
 **Código de inspección.** Se genera en el servidor con el formato `INS-<CARNE>-<NNN>`. `NNN` sale de `usuarios.correlativo`, que se incrementa dentro de una transacción. Así cada usuario tiene su propio correlativo, y un número no se reutiliza aunque se elimine una inspección.
 
-**Fotografías.** Se guardan en `backend/uploads/` y se sirven en `http://<host>:3000/uploads/<archivo>`.
+**Fotografías.** Se guardan en `backend/uploads/` y se sirven en `http://<host>/uploads/<archivo>`.
+
+### Despliegue en AWS (el que usa el APK entregado)
+
+La API está publicada en una instancia **EC2** (Amazon Linux 2023, `t3.micro`, región `us-east-2`) con IP elástica fija:
+
+**`http://3.149.98.99`**
+
+- El script [`backend/deploy/ec2-user-data.sh`](backend/deploy/ec2-user-data.sh) se ejecuta al crear la instancia. Instala Node.js 24, clona este repositorio, genera el `.env` con un `JWT_SECRET` aleatorio y deja la API como servicio de systemd (`inspecta.service`) en el puerto 80. El servicio se reinicia solo si falla o si se reinicia la instancia.
+- El grupo de seguridad abre el puerto 80 a internet y limita SSH (22) a la IP del administrador.
+- La base de datos SQLite y las fotografías se guardan en el disco EBS de la instancia (`/opt/inspecta/backend/data` y `/opt/inspecta/backend/uploads`), así que persisten entre reinicios.
+
+Para revisar el servicio:
+
+```bash
+ssh -i inspecta-key.pem ec2-user@3.149.98.99
+sudo systemctl status inspecta
+sudo journalctl -u inspecta -f
+```
 
 ## 3. App móvil
 
-1. Edita la URL del backend en [`app/src/environments/environment.ts`](app/src/environments/environment.ts) y en `environment.prod.ts`. Pon la IP que muestra el backend al iniciar:
+1. La URL del backend está en [`app/src/environments/environment.ts`](app/src/environments/environment.ts) y en `environment.prod.ts`. Apunta al servidor de AWS:
    ```ts
-   apiUrl: 'http://192.168.0.8:3000',
+   apiUrl: 'http://3.149.98.99',
    ```
+   Para desarrollo local se puede cambiar por la IP de la PC en la red, por ejemplo `http://192.168.0.8:3000`.
 2. Instala dependencias y prueba en el navegador:
    ```bash
    cd app

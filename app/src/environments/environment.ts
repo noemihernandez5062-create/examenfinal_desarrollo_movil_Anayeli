@@ -1,6 +1,5 @@
-// URL del backend. Desde el teléfono físico debe ser la IP de la PC en la red local
-// (el backend la imprime al iniciar), o la URL de un túnel / servidor desplegado.
+// URL del backend desplegado en AWS EC2 (IP elástica). Para desarrollo local usar http://<IP-de-la-PC>:3000
 export const environment = {
   production: false,
-  apiUrl: 'http://192.168.0.8:3000',
+  apiUrl: 'http://3.149.98.99',
 };
