@@ -1,0 +1,42 @@
+.fondo {
+  --background: linear-gradient(160deg, var(--ion-color-primary) 0%, var(--ion-color-primary-shade) 45%, #004d40 100%);
+}
+
+.contenedor {
+  max-width: 420px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.marca {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 16px;
+
+  ion-icon {
+    font-size: 72px;
+  }
+
+  h1 {
+    margin: 8px 0 4px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    opacity: 0.85;
+  }
+}
+
+ion-card {
+  border-radius: 16px;
+}
+
+.ayuda p {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+}

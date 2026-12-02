@@ -1,0 +1,66 @@
+<ion-content class="ion-padding fondo">
+  <div class="contenedor">
+    <div class="marca">
+      <ion-icon name="shield-checkmark"></ion-icon>
+      <h1>InspectaApp</h1>
+      <p>Inspecciones con evidencia fotográfica</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <form #loginForm="ngForm" (ngSubmit)="ingresar(loginForm)" novalidate>
+          <ion-input
+            label="Correo electrónico"
+            labelPlacement="floating"
+            fill="outline"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            name="email"
+            [(ngModel)]="credenciales.email"
+            #email="ngModel"
+            required
+            email
+          ></ion-input>
+          @if (email.invalid && (email.touched || email.dirty)) {
+            <div class="error-msg">
+              @if (email.errors?.['required']) { El correo es obligatorio. }
+              @else if (email.errors?.['email']) { Ingresa un correo válido (ej. nombre&#64;dominio.com). }
+            </div>
+          }
+
+          <ion-input
+            class="ion-margin-top"
+            label="Contraseña"
+            labelPlacement="floating"
+            fill="outline"
+            type="password"
+            autocomplete="current-password"
+            name="password"
+            [(ngModel)]="credenciales.password"
+            #password="ngModel"
+            required
+            minlength="6"
+          >
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+          @if (password.invalid && (password.touched || password.dirty)) {
+            <div class="error-msg">
+              @if (password.errors?.['required']) { La contraseña es obligatoria. }
+              @else if (password.errors?.['minlength']) { La contraseña debe tener al menos 6 caracteres. }
+            </div>
+          }
+
+          <ion-button class="ion-margin-top" type="submit" expand="block" [disabled]="loginForm.invalid">
+            <ion-icon slot="start" name="log-in-outline"></ion-icon>
+            Ingresar
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-text color="medium" class="ayuda">
+      <p>Usuario de prueba: inspector&#64;inspecta.com / Inspector123</p>
+    </ion-text>
+  </div>
+</ion-content>
