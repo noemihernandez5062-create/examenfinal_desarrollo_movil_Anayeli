@@ -194,9 +194,9 @@
             }
             @if (fotos().length < maxFotos) {
               <ion-col size="4">
-                <button type="button" class="preview agregar" (click)="tomarFoto()">
+                <button type="button" class="preview agregar" (click)="agregarFoto()">
                   <ion-icon name="camera"></ion-icon>
-                  <span>Tomar foto</span>
+                  <span>Agregar foto</span>
                 </button>
               </ion-col>
             }
@@ -211,7 +211,7 @@
             }
           </div>
         }
-        <ion-note class="nota">Las fotos se toman con la cámara del dispositivo y se comprimen antes de enviarse.</ion-note>
+        <ion-note class="nota">Toma la foto con la cámara o elígela de la galería. Las imágenes se comprimen antes de enviarse.</ion-note>
       </ion-card-content>
     </ion-card>
 

@@ -3,7 +3,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   add, alertCircle, businessOutline, calendarOutline, camera, checkmarkCircle, checkmarkDoneOutline,
-  clipboardOutline, closeCircle, documentTextOutline, imageOutline, layersOutline, logInOutline,
+  clipboardOutline, close, closeCircle, documentTextOutline, imageOutline, images, layersOutline, logInOutline,
   logOutOutline, personAddOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
   timeOutline, trash, trashOutline, warningOutline,
 } from 'ionicons/icons';
@@ -19,7 +19,7 @@ export class AppComponent {
     // Con componentes standalone los íconos se registran explícitamente.
     addIcons({
       add, alertCircle, businessOutline, calendarOutline, camera, checkmarkCircle, checkmarkDoneOutline,
-      clipboardOutline, closeCircle, documentTextOutline, imageOutline, layersOutline, logInOutline,
+      clipboardOutline, close, closeCircle, documentTextOutline, imageOutline, images, layersOutline, logInOutline,
       logOutOutline, personAddOutline, personCircle, personCircleOutline, pricetagOutline, saveOutline, shieldCheckmark,
       timeOutline, trash, trashOutline, warningOutline,
     });

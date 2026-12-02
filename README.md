@@ -140,7 +140,7 @@ sudo journalctl -u inspecta -f
 | Typed Reactive Forms con FormBuilder | [`inspeccion-form.page.ts`](app/src/app/pages/inspeccion-form/inspeccion-form.page.ts) |
 | Validadores personalizados: de control (fecha no futura) y de grupo (seguimiento posterior) | [`inspeccion.validators.ts`](app/src/app/core/validators/inspeccion.validators.ts) |
 | Validación dinámica con `valueChanges` + `updateValueAndValidity()` | `configurarValidacionDinamica()` en el formulario |
-| Cámara, permisos, de 1 a 3 fotos, vista previa, eliminar, `quality`/`targetWidth`/`targetHeight` | [`camara.service.ts`](app/src/app/core/services/camara.service.ts) y el formulario |
+| Cámara (`takePhoto`) o galería (`chooseFromGallery`, selección múltiple), permisos, de 1 a 3 fotos, vista previa, eliminar, `quality`/`targetWidth`/`targetHeight` | [`camara.service.ts`](app/src/app/core/services/camara.service.ts) y el formulario |
 | Listado con ion-card, chips, ion-segment, ion-searchbar, ion-refresher, carga y estado vacío | [`pages/inspecciones`](app/src/app/pages/inspecciones) |
 | Detalle por `:id`, galería con ion-grid, ion-modal, eliminar con ion-alert, id inexistente | [`pages/inspeccion-detalle`](app/src/app/pages/inspeccion-detalle) |
 | Color primario propio (teal `#00796b`) | [`theme/variables.scss`](app/src/theme/variables.scss) |

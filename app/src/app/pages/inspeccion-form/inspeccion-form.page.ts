@@ -6,7 +6,7 @@ import {
   IonBackButton, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle,
   IonCol, IonContent, IonDatetime, IonDatetimeButton, IonGrid, IonHeader, IonIcon, IonInput, IonItem, IonLabel,
   IonList, IonModal, IonNote, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTextarea,
-  IonTitle, IonToggle, IonToolbar, NavController,
+  IonTitle, IonToggle, IonToolbar, NavController, ActionSheetController,
 } from '@ionic/angular';
 
 import { InspeccionesService } from '../../core/services/inspecciones.service';
@@ -39,6 +39,7 @@ export class InspeccionFormPage implements OnInit {
   private camara = inject(CamaraService);
   private ui = inject(UiService);
   private nav = inject(NavController);
+  private actionSheetCtrl = inject(ActionSheetController);
 
   readonly maxFotos = MAX_FOTOS;
   readonly severidades = Object.entries(ETIQUETA_SEVERIDAD) as [Severidad, string][];
@@ -133,14 +134,31 @@ export class InspeccionFormPage implements OnInit {
 
   /* ---------- Fotografías ---------- */
 
-  async tomarFoto(): Promise<void> {
+  /** Pregunta el origen de la imagen: cámara o galería. */
+  async agregarFoto(): Promise<void> {
     if (this.fotos().length >= MAX_FOTOS) {
       await this.ui.error(`Solo puedes adjuntar hasta ${MAX_FOTOS} fotografías`);
       return;
     }
+    const sheet = await this.actionSheetCtrl.create({
+      header: 'Agregar evidencia',
+      buttons: [
+        { text: 'Tomar foto', icon: 'camera', handler: () => void this.obtenerFotos('camara') },
+        { text: 'Elegir de galería', icon: 'images', handler: () => void this.obtenerFotos('galeria') },
+        { text: 'Cancelar', icon: 'close', role: 'cancel' },
+      ],
+    });
+    await sheet.present();
+  }
+
+  private async obtenerFotos(origen: 'camara' | 'galeria'): Promise<void> {
+    const disponibles = MAX_FOTOS - this.fotos().length;
     try {
-      const foto = await this.camara.tomarFoto();
-      this.actualizarFotos([...this.fotos(), foto]);
+      const nuevas = origen === 'camara'
+        ? [await this.camara.tomarFoto()]
+        : await this.camara.elegirDeGaleria(disponibles);
+      if (!nuevas.length) return;
+      this.actualizarFotos([...this.fotos(), ...nuevas].slice(0, MAX_FOTOS));
     } catch (e) {
       if (e instanceof CapturaCanceladaError) return;
       if (e instanceof PermisoCamaraDenegadoError) {
@@ -150,7 +168,7 @@ export class InspeccionFormPage implements OnInit {
         );
         return;
       }
-      await this.ui.error('No se pudo tomar la fotografía');
+      await this.ui.error(origen === 'camara' ? 'No se pudo tomar la fotografía' : 'No se pudo cargar la imagen de la galería');
     }
   }
 
