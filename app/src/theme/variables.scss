@@ -1,0 +1,43 @@
+// Tema de InspectaApp
+// Color primario propio: verde azulado (teal) #00796b, distinto al azul predeterminado de Ionic.
+// https://ionicframework.com/docs/theming/colors
+
+:root {
+  --ion-color-primary: #00796b;
+  --ion-color-primary-rgb: 0, 121, 107;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #006a5e;
+  --ion-color-primary-tint: #1a867a;
+
+  --ion-color-secondary: #26a69a;
+  --ion-color-secondary-rgb: 38, 166, 154;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #219288;
+  --ion-color-secondary-tint: #3cafa4;
+
+  // Colores de estado y severidad
+  --ion-color-success: #2e7d32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e2c;
+  --ion-color-success-tint: #438a47;
+
+  --ion-color-warning: #f9a825;
+  --ion-color-warning-rgb: 249, 168, 37;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #db9421;
+  --ion-color-warning-tint: #fab13b;
+
+  --ion-color-danger: #c62828;
+  --ion-color-danger-rgb: 198, 40, 40;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ae2323;
+  --ion-color-danger-tint: #cc3e3e;
+
+  --ion-background-color: #f4f7f6;
+}
