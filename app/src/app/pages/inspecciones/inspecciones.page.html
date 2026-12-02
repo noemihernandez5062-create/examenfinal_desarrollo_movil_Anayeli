@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <div class="identidad">
+        <span class="nombre">{{ auth.usuario()?.nombreCompleto }}</span>
+        <span class="carne">Carné {{ auth.usuario()?.carne }}</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/perfil" aria-label="Mi perfil">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="cerrarSesion()" aria-label="Cerrar sesión">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar class="toolbar-filtros">
+    <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event.detail.value)">
+      <ion-segment-button value="TODAS"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="CONFORME"><ion-label>Conformes</ion-label></ion-segment-button>
+      <ion-segment-button value="NO_CONFORME"><ion-label>No conformes</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+  <ion-toolbar class="toolbar-filtros">
+    <ion-searchbar
+      placeholder="Buscar por sitio o código"
+      [debounce]="250"
+      (ionInput)="buscar($event.detail.value)"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  @if (cargando() && inspecciones().length === 0) {
+    <!-- Indicador de carga mientras se obtienen los datos -->
+    @for (n of [1, 2, 3]; track n) {
+      <ion-card>
+        <ion-card-content class="fila">
+          <ion-thumbnail><ion-skeleton-text [animated]="true"></ion-skeleton-text></ion-thumbnail>
+          <div class="info">
+            <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  } @else {
+    @for (insp of visibles(); track insp.id) {
+      <ion-card button [routerLink]="['/inspecciones', insp.id]">
+        <ion-card-content class="fila">
+          <ion-thumbnail>
+            @if (insp.fotos.length) {
+              <img [src]="insp.fotos[0].url" alt="Foto de {{ insp.sitio }}" />
+            } @else {
+              <div class="sin-foto"><ion-icon name="image-outline"></ion-icon></div>
+            }
+          </ion-thumbnail>
+          <div class="info">
+            <div class="codigo">{{ insp.codigo }}</div>
+            <h2>{{ insp.sitio }}</h2>
+            <p>{{ insp.tipoNombre }} · {{ insp.fecha | fecha }}</p>
+            <div class="chips">
+              <ion-chip [color]="insp.estado === 'CONFORME' ? 'success' : 'danger'">
+                <ion-icon [name]="insp.estado === 'CONFORME' ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                <ion-label>{{ etiquetaEstado[insp.estado] }}</ion-label>
+              </ion-chip>
+              @if (insp.severidad) {
+                <ion-chip [color]="colorSeveridad[insp.severidad]" [outline]="true">
+                  <ion-icon name="warning-outline"></ion-icon>
+                  <ion-label>{{ etiquetaSeveridad[insp.severidad] }}</ion-label>
+                </ion-chip>
+              }
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    } @empty {
+      <div class="estado-vacio">
+        <ion-icon name="clipboard-outline"></ion-icon>
+        @if (busqueda()) {
+          <h3>Sin resultados</h3>
+          <p>No hay inspecciones que coincidan con "{{ busqueda() }}".</p>
+        } @else {
+          <h3>No hay inspecciones</h3>
+          <p>Toca el botón + para registrar tu primera inspección.</p>
+        }
+      </div>
+    }
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/inspecciones/nueva" aria-label="Nueva inspección">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

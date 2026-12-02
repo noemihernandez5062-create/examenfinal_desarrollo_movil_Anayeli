@@ -1,0 +1,106 @@
+.identidad {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  .nombre {
+    font-size: 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .carne {
+    font-size: 0.75rem;
+    opacity: 0.85;
+  }
+}
+
+.toolbar-filtros {
+  --background: var(--ion-color-primary-shade);
+  --padding-top: 2px;
+  --padding-bottom: 2px;
+
+  ion-segment {
+    --background: rgba(255, 255, 255, 0.12);
+  }
+
+  ion-segment-button {
+    --color: rgba(255, 255, 255, 0.8);
+    --color-checked: var(--ion-color-primary);
+    --indicator-color: #fff;
+  }
+
+  ion-searchbar {
+    --background: #fff;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+ion-card {
+  margin: 10px 12px;
+  border-radius: 14px;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+ion-thumbnail {
+  --size: 84px;
+  --border-radius: 10px;
+  flex-shrink: 0;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.sin-foto {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--ion-color-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--ion-color-medium);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+
+  .codigo {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    letter-spacing: 0.5px;
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 2px 0;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+}
+
+.chips {
+  margin-top: 4px;
+
+  ion-chip {
+    height: 26px;
+    font-size: 0.75rem;
+    margin: 4px 4px 0 0;
+  }
+}
