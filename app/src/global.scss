@@ -63,3 +63,8 @@ ion-toolbar ion-menu-button {
     font-size: 64px;
   }
 }
+
+/* Espacio inferior para que el último botón no quede bajo la barra de gestos de Android */
+ion-content.ion-padding {
+  --padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
