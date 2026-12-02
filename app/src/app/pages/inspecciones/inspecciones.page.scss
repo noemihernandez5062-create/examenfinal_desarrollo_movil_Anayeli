@@ -27,8 +27,13 @@
 
   ion-segment-button {
     --color: rgba(255, 255, 255, 0.8);
-    --color-checked: var(--ion-color-primary);
+    --color-checked: #ffffff;
     --indicator-color: #fff;
+    --padding-start: 4px;
+    --padding-end: 4px;
+    min-width: 0;
+    text-transform: none;
+    font-size: 0.9rem;
   }
 
   ion-searchbar {

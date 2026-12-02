@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import {
-  IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonInput, IonItem, IonList,
+  IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonInput, IonList,
   IonNote, IonTitle, IonToolbar, ViewWillEnter,
 } from '@ionic/angular';
 
@@ -17,7 +17,7 @@ import { PerfilEditable, mensajeDeError } from '../../core/models';
   styleUrls: ['./perfil.page.scss'],
   imports: [
     FormsModule, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonButton, IonContent,
-    IonList, IonItem, IonInput, IonIcon, IonNote,
+    IonList, IonInput, IonIcon, IonNote,
   ],
 })
 export class PerfilPage implements ViewWillEnter {

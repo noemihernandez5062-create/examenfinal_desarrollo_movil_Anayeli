@@ -16,7 +16,7 @@
 
   <form #perfilForm="ngForm" (ngSubmit)="guardar(perfilForm)" novalidate>
     <ion-list lines="none">
-      <ion-item>
+      <div class="campo">
         <ion-input
           label="Nombre completo"
           labelPlacement="floating"
@@ -28,7 +28,7 @@
           minlength="3"
           maxlength="80"
         ></ion-input>
-      </ion-item>
+      </div>
       @if (nombre.invalid && (nombre.touched || nombre.dirty)) {
         <div class="error-msg">
           @if (nombre.errors?.['required']) { El nombre es obligatorio. }
@@ -36,7 +36,7 @@
         </div>
       }
 
-      <ion-item>
+      <div class="campo">
         <ion-input
           label="Teléfono"
           labelPlacement="floating"
@@ -50,7 +50,7 @@
           required
           pattern="^[0-9]{4}-?[0-9]{4}$"
         ></ion-input>
-      </ion-item>
+      </div>
       @if (telefono.invalid && (telefono.touched || telefono.dirty)) {
         <div class="error-msg">
           @if (telefono.errors?.['required']) { El teléfono es obligatorio. }
@@ -58,7 +58,7 @@
         </div>
       }
 
-      <ion-item>
+      <div class="campo">
         <ion-input
           label="Cargo"
           labelPlacement="floating"
@@ -69,7 +69,7 @@
           required
           minlength="3"
         ></ion-input>
-      </ion-item>
+      </div>
       @if (cargo.invalid && (cargo.touched || cargo.dirty)) {
         <div class="error-msg">
           @if (cargo.errors?.['required']) { El cargo es obligatorio. }
@@ -77,7 +77,7 @@
         </div>
       }
 
-      <ion-item>
+      <div class="campo">
         <ion-input
           label="Zona asignada"
           labelPlacement="floating"
@@ -88,7 +88,7 @@
           required
           minlength="2"
         ></ion-input>
-      </ion-item>
+      </div>
       @if (zona.invalid && (zona.touched || zona.dirty)) {
         <div class="error-msg">
           @if (zona.errors?.['required']) { La zona asignada es obligatoria. }
